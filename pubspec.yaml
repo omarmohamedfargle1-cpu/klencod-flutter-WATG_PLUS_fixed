@@ -1,0 +1,18 @@
+name: watg_plus
+description: WATG Plus - WhatsApp & Telegram Companion Suite.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.2.2
+  http: ^1.2.2
+  image_picker: ^1.1.2
+  audioplayers: ^6.1.0
+
+flutter:
+  uses-material-design: true

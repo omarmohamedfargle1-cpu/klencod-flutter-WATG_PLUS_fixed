@@ -1,2 +1,35 @@
-# klencod-flutter-WATG_PLUS_fixed
-Project created by KLENCOD IDE
+# WATG PLUS
+
+## فتح المشروع
+- افتح مجلد المشروع الذي يحتوي على `pubspec.yaml` في بيئة Flutter.
+- نقطة تشغيل التطبيق الوحيدة هي `lib/main.dart`.
+- نفّذ `flutter pub get` ثم شغّل التطبيق من بيئة التطوير.
+
+## توافق الإصدارات
+تم الإبقاء على إصدارات المشروع كما وردت في النسخة الأصلية، دون ترقية حزم Flutter أو Gradle أو Android Gradle Plugin أو Kotlin أو Java:
+- Dart SDK constraint: `>=3.0.0 <4.0.0`
+- shared_preferences: `^2.2.2`
+- http: `^1.2.2`
+- image_picker: `^1.1.2`
+- audioplayers: `^6.1.0`
+- Android Gradle Plugin: `8.11.1`
+- Kotlin Android plugin: `2.2.20`
+- Gradle wrapper: `8.14`
+- Java/Kotlin target: `17`
+- compileSdk: `36`, minSdk: `24`, targetSdk: `33`
+
+## ما تم إصلاحه
+- إصلاح خطأ نحوي في تعريف قائمة المسارات الموسيقية داخل `lib/main.dart`.
+- إزالة ملف `main.dart` القديم من جذر المشروع؛ كان نسخة مستقلة قديمة وغير مستخدمة بجانب نقطة التشغيل الصحيحة.
+- تصحيح مسار أيقونة التطبيق في AndroidManifest ليطابق ملف الأيقونة الموجود فعليًا في `res/drawable`.
+- إزالة `usesCleartextTraffic=true` لأن الاتصال بخدمات Telegram يستخدم HTTPS.
+- إزالة `android/local.properties` الفارغ والمسارات المحلية؛ Flutter/بيئة التطوير يجب أن تنشئه بمسار Flutter SDK الخاص بجهازك.
+- إزالة MainActivity المكرر تحت package غير مستخدم.
+
+## حدود النسخة الحالية
+هذا الأرشيف لا يحتوي على خادم Backend مستقل أو إعدادات نشر أو مفاتيح API. وظيفة اختبار Telegram الحالية تتصل مباشرة بـ Telegram Bot API من التطبيق، وتخزن Bot Token محليًا في SharedPreferences؛ هذا مناسب للاختبار الشخصي فقط وليس للنشر العام، لأن رمز البوت يمكن استخراجه من التطبيق/الجهاز. قبل إطلاق التطبيق للمستخدمين، انقل طلبات Telegram إلى خادم Backend يحتفظ بالرمز في متغيرات بيئة، وأضف مصادقة وحدود استخدام وسجلات آمنة.
+
+لا توجد في الملفات الأصلية مفاتيح WhatsApp Business Cloud API أو إعدادات Webhook أو خادم WhatsApp؛ لذلك لم أضف تكاملًا وهميًا. كما أن تحويل الرسائل التلقائي وقراءة محادثات التطبيقات الأخرى لا يصبحان فعليين بمجرد إعداد Flutter؛ يحتاجان تكاملًا رسميًا وصلاحيات وموافقة المستخدم وسياسات المنصات.
+
+## ملاحظة اختبار
+بيئة العمل الحالية لا تحتوي على Flutter/Dart SDK، لذلك تم إصلاح العيوب الواضحة وفحص الملفات، لكن لم يمكن تشغيل `flutter analyze` أو بناء APK هنا. بعد فتحه في محررك، شغّل `flutter pub get` ثم `flutter analyze`، وأرسل لي أي رسالة خطأ تظهر لأعالجها مع الحفاظ على الإصدارات نفسها.
